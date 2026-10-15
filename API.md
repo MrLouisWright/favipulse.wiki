@@ -23,6 +23,8 @@ Creates a live favicon controller. Safe to call during SSR: without a `document`
 | `reducedMotion` | `boolean` | `true` | Respect `prefers-reduced-motion: reduce` |
 | `fps` | `number` | `12` | Animation frame rate |
 | `document` | `Document` | global | |
+| `credit` | `boolean` | `false` | Append a small “Built with favipulse” link (`class="favipulse-credit"`, no inline styles). Off by default; no network/tracking |
+| `creditTarget` | `HTMLElement \| string` | `document.body` | Container (or CSS selector) for the credit link |
 
 ### Controller
 
@@ -34,11 +36,18 @@ Creates a live favicon controller. Safe to call during SSR: without a `document`
 | `draw(ms = 900)` | Self-drawing animation; returns a Promise |
 | `set(options)` | Merge options (seed, env, style...) and re-render |
 | `reset()` | Clear badge, progress and pulse |
-| `destroy()` | Stop timers, restore the previous favicon (or remove the link favipulse created) |
+| `destroy()` | Stop timers, restore the previous favicon (or remove the link favipulse created); removes the optional credit link |
 | `svg` | Current SVG markup |
 | `link` | The managed `HTMLLinkElement` |
 
 All methods except `draw` and `destroy` return the controller, so calls chain.
+
+
+### Optional credit CSS
+
+```css
+.favipulse-credit { font-size: 0.75rem; opacity: 0.65; }
+```
 
 ## Pure helpers
 
